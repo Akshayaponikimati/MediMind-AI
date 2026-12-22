@@ -1,0 +1,30 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI
+
+from .database import engine, Base
+from . import models
+from .routers import medicines
+from .utils.scheduler import start_scheduler, stop_scheduler
+
+
+Base.metadata.create_all(bind=engine)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    start_scheduler()
+
+    yield
+
+    stop_scheduler()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/")
+def home():
+    return {"message": "Welcome to MediMind AI!"}
+
+
+app.include_router(medicines.router)

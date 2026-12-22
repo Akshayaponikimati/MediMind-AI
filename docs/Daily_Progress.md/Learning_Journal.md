@@ -16,3 +16,9 @@ Today's Learning:
 
 Feeling:
 😊 Excited to continue.
+
+# Day 3 Learning
+
+Today I learned how backend development starts using FastAPI.
+
+I created my first API and understood how routes work. I also learned how Swagger UI helps in testing APIs without using external tools.
