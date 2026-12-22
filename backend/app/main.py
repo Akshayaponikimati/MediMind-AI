@@ -3,7 +3,7 @@ from fastapi import FastAPI
 
 from .database import engine, Base
 from . import models
-from .routers import medicines
+from .routers import medicines, history
 from .utils.scheduler import start_scheduler, stop_scheduler
 
 
@@ -28,3 +28,4 @@ def home():
 
 
 app.include_router(medicines.router)
+app.include_router(history.router)

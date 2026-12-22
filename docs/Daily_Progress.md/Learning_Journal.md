@@ -22,3 +22,15 @@ Feeling:
 Today I learned how backend development starts using FastAPI.
 
 I created my first API and understood how routes work. I also learned how Swagger UI helps in testing APIs without using external tools.
+
+## Day 9 – What I Learned
+
+- Learned how to create a separate database table for reminder history.
+- Understood how SQLAlchemy models store historical records.
+- Learned how Pydantic schemas structure API responses.
+- Understood how CRUD operations create and retrieve history records.
+- Learned how to integrate database operations with APScheduler.
+- Understood why historical records should be preserved even when the original medicine is deleted.
+- Practiced testing GET APIs using Swagger UI.
+
+**Key Learning:** Separating reminder history from medicine records helps preserve important historical information.

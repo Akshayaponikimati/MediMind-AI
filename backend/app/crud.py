@@ -58,3 +58,25 @@ def update_medicine(
     db.refresh(db_medicine)
 
     return db_medicine
+
+
+def create_reminder_history(db: Session, medicine):
+    history = models.ReminderHistory(
+        medicine_id=medicine.id,
+        medicine_name=medicine.name,
+        dosage=medicine.dosage,
+        reminder_time=medicine.reminder_time,
+        status="Triggered"
+    )
+
+    db.add(history)
+    db.commit()
+    db.refresh(history)
+
+    return history
+
+
+def get_reminder_history(db: Session):
+    return db.query(models.ReminderHistory).order_by(
+        models.ReminderHistory.triggered_at.desc()
+    ).all()

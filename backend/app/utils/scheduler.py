@@ -1,3 +1,4 @@
+
 from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import datetime
 
@@ -34,6 +35,8 @@ def check_medicine_reminders():
                     medicine.name,
                     medicine.dosage
                 )
+
+                crud.create_reminder_history(db, medicine)
 
                 reminded_medicines.add(reminder_key)
 

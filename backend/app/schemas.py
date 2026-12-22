@@ -41,3 +41,15 @@ class MedicineResponse(MedicineBase):
 # -----------------------------
 class MessageResponse(BaseModel):
     message: str
+
+
+class ReminderHistoryResponse(BaseModel):
+    id: int
+    medicine_id: int
+    medicine_name: str
+    dosage: str
+    reminder_time: str
+    triggered_at: datetime
+    status: str
+
+    model_config = ConfigDict(from_attributes=True)
