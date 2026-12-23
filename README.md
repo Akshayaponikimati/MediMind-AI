@@ -173,3 +173,20 @@ B.Tech – Computer Science and Engineering
 ## 📄 License
 
 This project was developed for educational and academic purposes.
+
+## 📸 Application Screenshots
+
+### 1. Login Page
+![Login Page](docs/screenshots/login.png)
+
+### 2. Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### 3. Medicine Management
+![Medicine Management](docs/screenshots/medicine-management.png)
+
+### 4. Reminder History
+![Reminder History](docs/screenshots/reminder-history.png)
+
+### 5. AI Medicine Chatbot
+![AI Medicine Chatbot](docs/screenshots/ai-chatbot.png)
