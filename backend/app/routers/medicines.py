@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from ..utils.voice import speak_reminder
 
-from .. import crud
+from ..utils.voice import speak_reminder
+from ..dependencies import get_current_user
+from .. import crud, models
 from ..database import get_db
 from ..schemas import (
     MedicineCreate,
@@ -21,30 +22,42 @@ router = APIRouter(
 @router.post("/", response_model=MedicineResponse)
 def add_medicine(
     medicine: MedicineCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    return crud.create_medicine(db, medicine)
+    return crud.create_medicine(
+        db,
+        medicine,
+        current_user.id
+    )
 
 
 @router.get("/", response_model=list[MedicineResponse])
 def get_all_medicines(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    return crud.get_medicines(db)
+    return crud.get_medicines(
+        db,
+        current_user.id
+    )
 
 
 @router.get(
     "/{medicine_id}",
     response_model=MedicineResponse,
-    responses={
-        404: {"description": "Medicine not found"}
-    }
+    responses={404: {"description": "Medicine not found"}}
 )
 def get_single_medicine(
     medicine_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    medicine = crud.get_medicine(db, medicine_id)
+    medicine = crud.get_medicine(
+        db,
+        medicine_id,
+        current_user.id
+    )
 
     if medicine is None:
         raise HTTPException(
@@ -58,15 +71,18 @@ def get_single_medicine(
 @router.delete(
     "/{medicine_id}",
     response_model=MessageResponse,
-    responses={
-        404: {"description": "Medicine not found"}
-    }
+    responses={404: {"description": "Medicine not found"}}
 )
 def remove_medicine(
     medicine_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    medicine = crud.delete_medicine(db, medicine_id)
+    medicine = crud.delete_medicine(
+        db,
+        medicine_id,
+        current_user.id
+    )
 
     if medicine is None:
         raise HTTPException(
@@ -82,19 +98,19 @@ def remove_medicine(
 @router.put(
     "/{medicine_id}",
     response_model=MedicineResponse,
-    responses={
-        404: {"description": "Medicine not found"}
-    }
+    responses={404: {"description": "Medicine not found"}}
 )
 def update_existing_medicine(
     medicine_id: int,
     medicine: MedicineUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
     updated_medicine = crud.update_medicine(
         db,
         medicine_id,
-        medicine
+        medicine,
+        current_user.id
     )
 
     if updated_medicine is None:
@@ -104,12 +120,19 @@ def update_existing_medicine(
         )
 
     return updated_medicine
+
+
 @router.post("/{medicine_id}/remind")
 def trigger_voice_reminder(
     medicine_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    medicine = crud.get_medicine(db, medicine_id)
+    medicine = crud.get_medicine(
+        db,
+        medicine_id,
+        current_user.id
+    )
 
     if medicine is None:
         raise HTTPException(

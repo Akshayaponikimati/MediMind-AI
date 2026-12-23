@@ -2,14 +2,18 @@ from sqlalchemy.orm import Session
 
 from . import models
 from .schemas import MedicineCreate, MedicineUpdate
+from .utils.security import hash_password
 
 
-def create_medicine(db: Session, medicine: MedicineCreate):
+# Medicine Operations
+
+def create_medicine(db: Session, medicine: MedicineCreate, user_id: int):
     db_medicine = models.Medicine(
         name=medicine.name,
         dosage=medicine.dosage,
         frequency=medicine.frequency,
-        reminder_time=medicine.reminder_time
+        reminder_time=medicine.reminder_time,
+        user_id=user_id
     )
 
     db.add(db_medicine)
@@ -19,18 +23,21 @@ def create_medicine(db: Session, medicine: MedicineCreate):
     return db_medicine
 
 
-def get_medicines(db: Session):
-    return db.query(models.Medicine).all()
-
-
-def get_medicine(db: Session, medicine_id: int):
+def get_medicines(db: Session, user_id: int):
     return db.query(models.Medicine).filter(
-        models.Medicine.id == medicine_id
+        models.Medicine.user_id == user_id
+    ).all()
+
+
+def get_medicine(db: Session, medicine_id: int, user_id: int):
+    return db.query(models.Medicine).filter(
+        models.Medicine.id == medicine_id,
+        models.Medicine.user_id == user_id
     ).first()
 
 
-def delete_medicine(db: Session, medicine_id: int):
-    medicine = get_medicine(db, medicine_id)
+def delete_medicine(db: Session, medicine_id: int, user_id: int):
+    medicine = get_medicine(db, medicine_id, user_id)
 
     if medicine:
         db.delete(medicine)
@@ -42,9 +49,10 @@ def delete_medicine(db: Session, medicine_id: int):
 def update_medicine(
     db: Session,
     medicine_id: int,
-    medicine: MedicineUpdate
+    medicine: MedicineUpdate,
+    user_id: int
 ):
-    db_medicine = get_medicine(db, medicine_id)
+    db_medicine = get_medicine(db, medicine_id, user_id)
 
     if db_medicine is None:
         return None
@@ -60,12 +68,15 @@ def update_medicine(
     return db_medicine
 
 
+# Reminder History Operations
+
 def create_reminder_history(db: Session, medicine):
     history = models.ReminderHistory(
         medicine_id=medicine.id,
         medicine_name=medicine.name,
         dosage=medicine.dosage,
         reminder_time=medicine.reminder_time,
+        user_id=medicine.user_id,
         status="Triggered"
     )
 
@@ -76,7 +87,33 @@ def create_reminder_history(db: Session, medicine):
     return history
 
 
-def get_reminder_history(db: Session):
-    return db.query(models.ReminderHistory).order_by(
+def get_reminder_history(db: Session, user_id: int):
+    return db.query(models.ReminderHistory).filter(
+        models.ReminderHistory.user_id == user_id
+    ).order_by(
         models.ReminderHistory.triggered_at.desc()
     ).all()
+
+
+# User Authentication Operations
+
+def get_user_by_email(db: Session, email: str):
+    return db.query(models.User).filter(
+        models.User.email == email
+    ).first()
+
+
+def create_user(db: Session, user):
+    hashed_password = hash_password(user.password)
+
+    db_user = models.User(
+        name=user.name,
+        email=user.email,
+        hashed_password=hashed_password
+    )
+
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+
+    return db_user

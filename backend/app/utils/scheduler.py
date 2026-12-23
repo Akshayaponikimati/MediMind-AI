@@ -1,9 +1,8 @@
-
 from apscheduler.schedulers.background import BackgroundScheduler
 from datetime import datetime
 
 from ..database import SessionLocal
-from .. import crud
+from .. import crud, models
 from .voice import speak_reminder
 
 
@@ -16,7 +15,7 @@ def check_medicine_reminders():
     db = SessionLocal()
 
     try:
-        medicines = crud.get_medicines(db)
+        medicines = db.query(models.Medicine).all()
 
         current_time = datetime.now().strftime("%H:%M")
         current_date = datetime.now().strftime("%Y-%m-%d")

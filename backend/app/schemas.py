@@ -1,10 +1,9 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
 from datetime import datetime
 
 
-# -----------------------------
-# Medicine Base Schema
-# -----------------------------
+# Medicine Schemas
+
 class MedicineBase(BaseModel):
     name: str
     dosage: str
@@ -12,23 +11,14 @@ class MedicineBase(BaseModel):
     reminder_time: str
 
 
-# -----------------------------
-# Schema for Creating Medicine
-# -----------------------------
 class MedicineCreate(MedicineBase):
     pass
 
 
-# -----------------------------
-# Schema for Updating Medicine
-# -----------------------------
 class MedicineUpdate(MedicineBase):
     pass
 
 
-# -----------------------------
-# Schema for Returning Medicine
-# -----------------------------
 class MedicineResponse(MedicineBase):
     id: int
     created_at: datetime
@@ -36,12 +26,13 @@ class MedicineResponse(MedicineBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# -----------------------------
-# Schema for Success Messages
-# -----------------------------
+# General Response Schema
+
 class MessageResponse(BaseModel):
     message: str
 
+
+# Reminder History Schema
 
 class ReminderHistoryResponse(BaseModel):
     id: int
@@ -53,3 +44,30 @@ class ReminderHistoryResponse(BaseModel):
     status: str
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# User Authentication Schemas
+
+class UserCreate(BaseModel):
+    name: str
+    email: EmailStr
+    password: str
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str

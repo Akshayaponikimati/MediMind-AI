@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from .. import crud
 from ..database import get_db
+from .. import crud, models
+from ..dependencies import get_current_user
 from ..schemas import ReminderHistoryResponse
 
 
@@ -13,7 +14,11 @@ router = APIRouter(
 
 
 @router.get("/", response_model=list[ReminderHistoryResponse])
-def get_all_reminder_history(
-    db: Session = Depends(get_db)
+def get_history(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
 ):
-    return crud.get_reminder_history(db)
+    return crud.get_reminder_history(
+        db,
+        current_user.id
+    )
