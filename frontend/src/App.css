@@ -1,0 +1,339 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #e5f4f1, #f4f7fb);
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.auth-logo {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.auth-card h1 {
+  color: #176b63;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: #7b8794;
+  margin-bottom: 28px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 12px;
+  background: #edf3f2;
+  color: #176b63;
+}
+
+.auth-tabs button.selected {
+  background: #176b63;
+  color: white;
+}
+
+.auth-tabs button.tab-button {
+  background: #edf3f2;
+  color: #176b63;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce4e3;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #176b63;
+}
+
+.auth-card form button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+.auth-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-message {
+  margin-top: 20px;
+  color: #176b63;
+  font-size: 14px;
+}
+
+.auth-footer {
+  margin-top: 28px;
+  color: #87939f;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+}
+
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.dashboard-header {
+  background: white;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-header h1 {
+  color: #176b63;
+  font-size: 25px;
+}
+
+.dashboard-header button {
+  background: #176b63;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 8px;
+}
+
+.dashboard-content {
+  padding: 45px 5%;
+}
+
+.dashboard-content h2 {
+  color: #263b40;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.dashboard-content > p {
+  color: #7b8794;
+  margin-bottom: 35px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8eeee;
+}
+
+.dashboard-card h3 {
+  color: #176b63;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  color: #7b8794;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    padding: 30px 5%;
+  }
+}
+
+.medicine-section {
+  margin-top: 45px;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #e8eeee;
+}
+
+.medicine-section h2 {
+  color: #176b63;
+  margin-bottom: 22px;
+}
+
+.medicine-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.medicine-form input,
+.medicine-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce4e3;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.medicine-form label {
+  align-self: center;
+  color: #52636b;
+}
+
+.medicine-form button {
+  background: #176b63;
+  color: white;
+  padding: 13px;
+  border-radius: 8px;
+  grid-column: span 2;
+}
+
+.medicine-message {
+  color: #176b63;
+  margin-bottom: 20px;
+}
+
+.medicine-section h3 {
+  color: #263b40;
+  margin-bottom: 18px;
+}
+
+.medicine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.medicine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #f7faf9;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e8eeee;
+}
+
+.medicine-item h4 {
+  color: #176b63;
+  margin-bottom: 8px;
+}
+
+.medicine-item p {
+  color: #667780;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.medicine-item button {
+  background: #d9534f;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+  .medicine-form {
+    grid-template-columns: 1fr;
+  }
+
+  .medicine-form button {
+    grid-column: span 1;
+  }
+
+  .medicine-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+.chat-messages {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 15px;
+  min-height: 180px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin: 15px 0;
+}
+
+.chat-message {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  max-width: 85%;
+}
+
+.chat-message.user {
+  background: #dbeafe;
+  margin-left: auto;
+}
+
+.chat-message.ai {
+  background: #e2e8f0;
+  margin-right: auto;
+}
+
+.chat-message p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.chat-form {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-form input {
+  flex: 1;
+}
+
+.chat-loading {
+  color: #64748b;
+  font-style: italic;
+}
+
+.chat-disclaimer {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 12px;
+}
+
