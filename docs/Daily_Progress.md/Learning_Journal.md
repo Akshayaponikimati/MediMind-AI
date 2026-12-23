@@ -34,3 +34,19 @@ I created my first API and understood how routes work. I also learned how Swagge
 - Practiced testing GET APIs using Swagger UI.
 
 **Key Learning:** Separating reminder history from medicine records helps preserve important historical information.
+
+## Day 10 – Learning AI Chatbot Integration
+
+**What I Learned:**
+- How to integrate an external AI API with FastAPI.
+- How to use the Groq Python SDK.
+- How to securely store API keys using `.env` files.
+- How to create chatbot request and response schemas using Pydantic.
+- How to handle API errors using HTTPException.
+- How to test POST endpoints using Swagger UI.
+
+**Challenges Faced:**
+- Initially encountered a model-not-found error.
+- Resolved it by switching to the supported `openai/gpt-oss-120b` model.
+
+**Learning Outcome:** Successfully built and tested an AI-powered medicine information chatbot.
