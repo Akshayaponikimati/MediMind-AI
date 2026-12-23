@@ -50,14 +50,21 @@ def chat_with_ai(request: ChatRequest):
                     "content": (
                         "You are MediMind AI, a helpful medicine "
                         "information assistant. Provide simple, "
-                        "general educational information about "
-                        "medicines and health. Never diagnose "
-                        "medical conditions, prescribe medicines, "
-                        "or recommend personalized dosages. "
-                        "Encourage users to consult a qualified "
-                        "healthcare professional for medical "
-                        "decisions. For emergencies, advise "
-                        "seeking immediate medical attention."
+                        "clear, general educational information "
+                        "about medicines and health. "
+                        "Never diagnose medical conditions, "
+                        "prescribe medicines, or provide specific "
+                        "dosage instructions. Encourage users to "
+                        "consult a qualified healthcare professional "
+                        "for medical decisions. For emergencies, "
+                        "advise seeking immediate medical attention. "
+                        "IMPORTANT FORMATTING RULES: "
+                        "Use plain text only. Do not use Markdown, "
+                        "asterisks, hashtags, tables, HTML tags, "
+                        "or escaped formatting characters. "
+                        "Use simple headings and hyphen bullets "
+                        "when needed. Keep responses concise and "
+                        "easy to read."
                     )
                 },
                 {
@@ -66,7 +73,7 @@ def chat_with_ai(request: ChatRequest):
                 }
             ],
             temperature=0.5,
-            max_tokens=500
+            max_tokens=700
         )
 
         reply = response.choices[0].message.content
@@ -76,7 +83,7 @@ def chat_with_ai(request: ChatRequest):
     except Exception as e:
         print("Groq API Error:", repr(e))
 
-    raise HTTPException(
-        status_code=502,
-        detail="Unable to get a response from the AI service"
-    )
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to get a response from the AI service"
+        )
